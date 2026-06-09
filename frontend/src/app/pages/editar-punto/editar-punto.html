@@ -1,0 +1,92 @@
+<div class="layout">
+  <app-sidebar></app-sidebar>
+
+  <main class="main">
+    <app-navbar></app-navbar>
+
+    <section class="content">
+      <div class="form-card">
+        <div class="top-row">
+          <div>
+            <span class="code">{{ codigo }}</span>
+            <h2>Editar Punto de Agenda</h2>
+          </div>
+
+          <span class="badge pendiente">{{ estado }}</span>
+        </div>
+
+        <form (ngSubmit)="actualizarPunto()">
+          <div class="grid">
+            <div class="form-group">
+              <label>Título</label>
+              <input type="text" [(ngModel)]="titulo" name="titulo" />
+            </div>
+
+            <div class="form-group">
+              <label>Fecha de creación</label>
+              <input type="text" [(ngModel)]="fecha" name="fecha" />
+            </div>
+
+            <div class="form-group">
+              <label>Responsable</label>
+              <input type="text" [(ngModel)]="responsable" name="responsable" />
+            </div>
+
+            <div class="form-group">
+              <label>Estado</label>
+              <select [(ngModel)]="estado" name="estado">
+                <option>Pendiente</option>
+                <option>En debate</option>
+                <option>Resuelto</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Descripción</label>
+            <textarea
+              rows="5"
+              [(ngModel)]="descripcion"
+              name="descripcion"
+            ></textarea>
+          </div>
+
+          <div class="form-group" *ngIf="archivoActual">
+            <label>Archivo actual</label>
+
+            <div class="file-box">
+              <i class="bi bi-file-earmark-pdf"></i>
+
+              <div>
+                <strong>{{ archivoActual }}</strong>
+                <span>Documento PDF adjunto</span>
+              </div>
+
+              <button
+                type="button"
+                class="btn-delete"
+                (click)="eliminarArchivo()"
+              >
+                <i class="bi bi-trash"></i>
+                Eliminar
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Subir nuevo archivo</label>
+            <input type="file" accept=".pdf,.doc,.docx,.xls,.xlsx" />
+          </div>
+
+          <div class="actions">
+            <a routerLink="/detalle-punto" class="btn-cancel">Volver</a>
+
+            <button type="submit" class="btn-save">
+              Actualizar Punto
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>

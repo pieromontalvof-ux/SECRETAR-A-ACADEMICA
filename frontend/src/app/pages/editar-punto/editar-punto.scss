@@ -1,0 +1,145 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: #fff7ed;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.main {
+  flex: 1;
+}
+
+.content {
+  padding: 32px;
+}
+
+.form-card {
+  background: white;
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 15px 35px rgba(234, 88, 12, 0.12);
+}
+
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+
+.code {
+  color: #ea580c;
+  font-weight: 800;
+}
+
+h2 {
+  margin: 8px 0 0;
+  font-size: 32px;
+  color: #1f2937;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 800;
+  color: #374151;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  border: 1px solid #fed7aa;
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 15px;
+  outline: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #f97316;
+}
+
+.file-box {
+  border: 1px solid #fed7aa;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.file-box i {
+  font-size: 28px;
+  color: #f97316;
+}
+
+.file-box div {
+  flex: 1;
+}
+
+.file-box span {
+  display: block;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.btn-delete {
+  border: none;
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.btn-cancel,
+.btn-save {
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.btn-cancel {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.btn-save {
+  border: none;
+  background: #f97316;
+  color: white;
+  cursor: pointer;
+}
+
+.badge {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.pendiente {
+  background: #ffedd5;
+  color: #c2410c;
+}

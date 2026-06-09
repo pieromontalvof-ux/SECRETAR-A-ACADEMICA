@@ -1,0 +1,66 @@
+<div class="layout">
+  <app-sidebar></app-sidebar>
+
+  <main class="main">
+    <app-navbar></app-navbar>
+
+    <section class="content">
+      <div class="detail-card">
+        <div class="top-row">
+          <div>
+            <span class="code">AG-006</span>
+            <h3>Modificación del estatuto académico</h3>
+          </div>
+
+          <span class="badge pendiente">Pendiente</span>
+        </div>
+
+        <div class="info-grid">
+          <div>
+            <label>Fecha de creación</label>
+            <p>07/06/2026</p>
+          </div>
+
+          <div>
+            <label>Responsable</label>
+            <p>Secretaría Académica</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <label>Descripción</label>
+          <p>
+            Se propone la modificación del estatuto académico para actualizar
+            los lineamientos internos de gestión académica y participación institucional.
+          </p>
+        </div>
+
+        <div class="section">
+          <label>Archivo adjunto</label>
+
+          <div class="file-box">
+            <i class="bi bi-file-earmark-pdf"></i>
+
+            <div>
+              <strong>estatuto_academico.pdf</strong>
+              <span>Documento PDF adjunto</span>
+            </div>
+
+            <button>
+              <i class="bi bi-download"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a routerLink="/agenda" class="btn-cancel">Volver</a>
+
+          <a routerLink="/editar-punto" class="btn-edit">
+            <i class="bi bi-pencil"></i>
+            Editar Punto
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

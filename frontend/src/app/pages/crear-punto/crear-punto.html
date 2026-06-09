@@ -1,0 +1,78 @@
+<div class="layout">
+  <app-sidebar></app-sidebar>
+
+  <main class="main">
+    <app-navbar></app-navbar>
+
+    <section class="content">
+      <div class="page-header">
+        <div>
+          <h2>Crear Punto de Agenda</h2>
+          <p>
+            Registre un nuevo punto que será tratado durante la sesión.
+          </p>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <form>
+
+          <div class="form-group">
+            <label>Título del Punto</label>
+
+            <input
+              type="text"
+              placeholder="Ingrese el título del punto de agenda"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Descripción</label>
+
+            <textarea
+              rows="6"
+              placeholder="Describa el punto que será tratado"
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Archivo Adjunto</label>
+
+            <input
+              type="file"
+              accept=".pdf,.doc,.docx,.xls,.xlsx"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Observaciones</label>
+
+            <textarea
+              rows="4"
+              placeholder="Observaciones adicionales (opcional)"
+            ></textarea>
+          </div>
+
+          <div class="actions">
+
+            <a
+              routerLink="/agenda"
+              class="btn-cancel"
+            >
+              Cancelar
+            </a>
+
+            <button
+              type="submit"
+              class="btn-save"
+            >
+              Guardar Punto
+            </button>
+
+          </div>
+
+        </form>
+      </div>
+    </section>
+  </main>
+</div>

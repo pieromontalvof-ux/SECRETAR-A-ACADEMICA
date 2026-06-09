@@ -1,0 +1,109 @@
+<div class="layout">
+  <app-sidebar></app-sidebar>
+
+  <main class="main">
+    <app-navbar></app-navbar>
+
+    <section class="content">
+      <div class="detail-card">
+        <div class="top-row">
+          <div>
+            <span class="code">SES-015</span>
+            <h2>Sesión Ordinaria N°15</h2>
+            <p>Realizada el 07/06/2026 a las 10:00 AM</p>
+          </div>
+
+          <span class="badge finalizada">Finalizada</span>
+        </div>
+
+        <div class="info-grid">
+          <div>
+            <label>Tipo de sesión</label>
+            <p>Ordinaria</p>
+          </div>
+
+          <div>
+            <label>Secretaria</label>
+            <p>María González</p>
+          </div>
+
+          <div>
+            <label>Participantes</label>
+            <p>6 participantes</p>
+          </div>
+
+          <div>
+            <label>Puntos tratados</label>
+            <p>5 puntos</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>Puntos tratados en la sesión</h3>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Punto</th>
+                <th>Resultado</th>
+                <th>Sí</th>
+                <th>No</th>
+                <th>Abst.</th>
+                <th>Detalle</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Aprobación de plan académico</td>
+                <td><span class="badge aprobado">Aprobado</span></td>
+                <td>5</td>
+                <td>1</td>
+                <td>0</td>
+                <td>
+                  <a routerLink="/detalle-votacion" class="action-btn">
+                    <i class="bi bi-eye"></i>
+                  </a>
+                </td>
+              </tr>
+
+              <tr>
+                <td>Modificación del estatuto académico</td>
+                <td><span class="badge rechazado">Rechazado</span></td>
+                <td>2</td>
+                <td>4</td>
+                <td>0</td>
+                <td>
+                  <a routerLink="/detalle-votacion" class="action-btn">
+                    <i class="bi bi-eye"></i>
+                  </a>
+                </td>
+              </tr>
+
+              <tr>
+                <td>Designación de comisión</td>
+                <td><span class="badge aprobado">Aprobado</span></td>
+                <td>4</td>
+                <td>1</td>
+                <td>1</td>
+                <td>
+                  <a routerLink="/detalle-votacion" class="action-btn">
+                    <i class="bi bi-eye"></i>
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="actions">
+          <a routerLink="/historial-sesiones" class="btn-cancel">Volver</a>
+
+          <a routerLink="/resoluciones" class="btn-main">
+            Ver Resoluciones
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

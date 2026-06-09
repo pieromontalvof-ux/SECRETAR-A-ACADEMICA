@@ -1,0 +1,118 @@
+<div class="layout">
+  <app-sidebar></app-sidebar>
+
+  <main class="main">
+    <app-navbar></app-navbar>
+
+    <section class="content">
+
+      <div class="profile-card">
+
+        <div class="header">
+          <div>
+            <h2>Mi Perfil</h2>
+            <p>Gestiona tu información personal y credenciales.</p>
+          </div>
+        </div>
+
+        <div class="profile-top">
+
+          <div class="avatar-section">
+            <img
+              src="https://ui-avatars.com/api/?name=Maria+Gonzalez&background=F97316&color=fff&size=250"
+              alt="Perfil"
+            />
+
+            <button class="upload-btn">
+              Cambiar foto
+            </button>
+          </div>
+
+          <div class="user-info">
+
+            <div class="form-group">
+              <label>Nombres y Apellidos</label>
+              <input
+                type="text"
+                value="María González"
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Correo Institucional</label>
+              <input
+                type="email"
+                value="secretaria@universidad.edu.pe"
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Teléfono</label>
+              <input
+                type="text"
+                value="987654321"
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Cargo</label>
+              <input
+                type="text"
+                value="Secretaria Académica"
+                readonly
+              />
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="password-section">
+
+          <h3>Cambiar Contraseña</h3>
+
+          <div class="password-grid">
+
+            <div class="form-group">
+              <label>Contraseña Actual</label>
+              <input
+                type="password"
+                placeholder="********"
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Nueva Contraseña</label>
+              <input
+                type="password"
+                placeholder="********"
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Confirmar Contraseña</label>
+              <input
+                type="password"
+                placeholder="********"
+              />
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="actions">
+          <button class="btn-cancel">
+            Cancelar
+          </button>
+
+          <button class="btn-save">
+            Guardar Cambios
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+  </main>
+</div>

@@ -1,0 +1,178 @@
+<div class="layout">
+  <app-sidebar></app-sidebar>
+
+  <main class="main">
+    <app-navbar></app-navbar>
+
+    <section class="content">
+      <div class="page-header">
+        <div>
+          <h2>Agenda General</h2>
+          <p>Administra los puntos que serán tratados en la sesión.</p>
+        </div>
+
+        <a routerLink="/crear-punto" class="btn-main">
+          <i class="bi bi-plus-circle"></i>
+          Nuevo Punto
+        </a>
+      </div>
+
+      <div class="filters">
+        <input
+          type="text"
+          placeholder="Buscar punto de agenda..."
+        />
+
+        <select>
+          <option>Todos</option>
+          <option>Pendiente</option>
+          <option>En debate</option>
+          <option>Resuelto</option>
+        </select>
+      </div>
+
+      <div class="panel">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Punto de agenda</th>
+              <th>Fecha</th>
+              <th>Estado</th>
+              <th>Archivo</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>AG-006</td>
+              <td>Modificación del estatuto académico</td>
+              <td>07/06/2026</td>
+              <td>
+                <span class="badge pendiente">
+                  Pendiente
+                </span>
+              </td>
+              <td>
+                <span class="file">PDF</span>
+              </td>
+              <td class="actions">
+
+                <a
+                  routerLink="/detalle-punto"
+                  class="action-btn"
+                >
+                  <i class="bi bi-eye"></i>
+                </a>
+
+                <a
+                  routerLink="/editar-punto"
+                  class="action-btn"
+                >
+                  <i class="bi bi-pencil"></i>
+                </a>
+
+              </td>
+            </tr>
+
+            <tr>
+              <td>AG-005</td>
+              <td>Aprobación de plan académico</td>
+              <td>06/06/2026</td>
+              <td>
+                <span class="badge pendiente">
+                  Pendiente
+                </span>
+              </td>
+              <td>
+                <span class="file">PDF</span>
+              </td>
+              <td class="actions">
+
+                <a
+                  routerLink="/detalle-punto"
+                  class="action-btn"
+                >
+                  <i class="bi bi-eye"></i>
+                </a>
+
+                <a
+                  routerLink="/editar-punto"
+                  class="action-btn"
+                >
+                  <i class="bi bi-pencil"></i>
+                </a>
+
+              </td>
+            </tr>
+
+            <tr>
+              <td>AG-004</td>
+              <td>Revisión de reglamento interno</td>
+              <td>05/06/2026</td>
+              <td>
+                <span class="badge debate">
+                  En debate
+                </span>
+              </td>
+              <td>
+                <span class="file">DOCX</span>
+              </td>
+              <td class="actions">
+
+                <a
+                  routerLink="/detalle-punto"
+                  class="action-btn"
+                >
+                  <i class="bi bi-eye"></i>
+                </a>
+
+                <a
+                  routerLink="/editar-punto"
+                  class="action-btn"
+                >
+                  <i class="bi bi-pencil"></i>
+                </a>
+
+              </td>
+            </tr>
+
+            <tr>
+              <td>AG-003</td>
+              <td>Designación de comisión</td>
+              <td>04/06/2026</td>
+              <td>
+                <span class="badge resuelto">
+                  Resuelto
+                </span>
+              </td>
+              <td>
+                <span class="file">PDF</span>
+              </td>
+              <td class="actions">
+
+                <a
+                  routerLink="/detalle-punto"
+                  class="action-btn"
+                >
+                  <i class="bi bi-eye"></i>
+                </a>
+
+                <a
+                  routerLink="/editar-punto"
+                  class="action-btn"
+                >
+                  <i class="bi bi-pencil"></i>
+                </a>
+
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>

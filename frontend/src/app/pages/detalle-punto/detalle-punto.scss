@@ -1,0 +1,161 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: #fff7ed;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.main {
+  flex: 1;
+}
+
+.content {
+  padding: 32px;
+}
+
+.page-header {
+  background: white;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 15px 35px rgba(234, 88, 12, 0.12);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.page-header h2 {
+  margin: 0;
+  font-size: 32px;
+  color: #1f2937;
+}
+
+.page-header p {
+  margin-top: 8px;
+  color: #6b7280;
+}
+
+.btn-back {
+  text-decoration: none;
+  background: #fff7ed;
+  color: #ea580c;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-weight: 800;
+}
+
+.detail-card {
+  margin-top: 24px;
+  background: white;
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 0 15px 35px rgba(234, 88, 12, 0.12);
+}
+
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.code {
+  color: #ea580c;
+  font-weight: 800;
+}
+
+h3 {
+  margin: 10px 0 0;
+  font-size: 28px;
+  color: #1f2937;
+}
+
+.info-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+label {
+  font-weight: 800;
+  color: #374151;
+}
+
+.info-grid p,
+.section p {
+  margin-top: 8px;
+  color: #4b5563;
+}
+
+.section {
+  margin-top: 28px;
+}
+
+.file-box {
+  margin-top: 12px;
+  border: 1px solid #fed7aa;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.file-box i {
+  font-size: 28px;
+  color: #f97316;
+}
+
+.file-box div {
+  flex: 1;
+}
+
+.file-box span {
+  display: block;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.file-box button {
+  border: none;
+  background: #f97316;
+  color: white;
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.actions {
+  margin-top: 32px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.btn-cancel,
+.btn-edit {
+  text-decoration: none;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-weight: 800;
+}
+
+.btn-cancel {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.btn-edit {
+  background: #f97316;
+  color: white;
+}
+
+.badge {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.pendiente {
+  background: #ffedd5;
+  color: #c2410c;
+}

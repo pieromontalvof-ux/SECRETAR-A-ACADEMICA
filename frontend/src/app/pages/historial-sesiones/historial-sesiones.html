@@ -1,0 +1,119 @@
+<div class="layout">
+  <app-sidebar></app-sidebar>
+
+  <main class="main">
+    <app-navbar></app-navbar>
+
+    <section class="content">
+
+      <div class="page-header">
+        <div>
+          <h2>Historial de Sesiones</h2>
+          <p>
+            Consulta las sesiones realizadas y sus resultados.
+          </p>
+        </div>
+      </div>
+
+      <div class="filters">
+        <input
+          type="text"
+          placeholder="Buscar sesión..."
+        />
+      </div>
+
+      <div class="panel">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Sesión</th>
+              <th>Tipo</th>
+              <th>Fecha</th>
+              <th>Hora</th>
+              <th>Puntos Tratados</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>Sesión Ordinaria N°15</td>
+              <td>Ordinaria</td>
+              <td>07/06/2026</td>
+              <td>10:00 AM</td>
+              <td>5</td>
+              <td>
+                <span class="badge finalizada">
+                  Finalizada
+                </span>
+              </td>
+
+              <td class="actions">
+                <a
+                  routerLink="/detalle-sesion"
+                  class="action-btn"
+                >
+                  <i class="bi bi-eye"></i>
+                </a>
+              </td>
+            </tr>
+
+            <tr>
+              <td>Sesión Ordinaria N°14</td>
+              <td>Ordinaria</td>
+              <td>01/06/2026</td>
+              <td>09:00 AM</td>
+              <td>4</td>
+
+              <td>
+                <span class="badge finalizada">
+                  Finalizada
+                </span>
+              </td>
+
+              <td class="actions">
+                <a
+                  routerLink="/detalle-sesion"
+                  class="action-btn"
+                >
+                  <i class="bi bi-eye"></i>
+                </a>
+              </td>
+            </tr>
+
+            <tr>
+              <td>Sesión Extraordinaria N°03</td>
+              <td>Extraordinaria</td>
+              <td>28/05/2026</td>
+              <td>03:00 PM</td>
+              <td>3</td>
+
+              <td>
+                <span class="badge finalizada">
+                  Finalizada
+                </span>
+              </td>
+
+              <td class="actions">
+                <a
+                  routerLink="/detalle-sesion"
+                  class="action-btn"
+                >
+                  <i class="bi bi-eye"></i>
+                </a>
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+  </main>
+</div>

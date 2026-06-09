@@ -1,0 +1,101 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: #fff7ed;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.main {
+  flex: 1;
+}
+
+.content {
+  padding: 32px;
+}
+
+.page-header {
+  background: white;
+  border-radius: 24px;
+  padding: 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 15px 35px rgba(234, 88, 12, 0.12);
+}
+
+.page-header h2 {
+  margin: 0;
+  font-size: 32px;
+  color: #1f2937;
+}
+
+.page-header p {
+  margin-top: 8px;
+  color: #6b7280;
+}
+
+.filters {
+  margin-bottom: 24px;
+}
+
+.filters input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid #fed7aa;
+  font-size: 15px;
+}
+
+.panel {
+  background: white;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 15px 35px rgba(234, 88, 12, 0.12);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+th {
+  color: #6b7280;
+}
+
+.badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.finalizada {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.action-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #fff7ed;
+  color: #ea580c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.action-btn:hover {
+  background: #fed7aa;
+}

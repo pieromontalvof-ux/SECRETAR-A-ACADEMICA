@@ -1,0 +1,113 @@
+<div class="layout">
+  <app-sidebar></app-sidebar>
+
+  <main class="main">
+    <app-navbar></app-navbar>
+
+    <section class="content">
+      <div class="detail-card">
+        <div class="top-row">
+          <div>
+            <span class="code">AG-005</span>
+            <h2>Aprobación de plan académico</h2>
+            <p>Detalle de votos emitidos durante la Sesión Ordinaria N°15.</p>
+          </div>
+
+          <span class="badge aprobado">Aprobado</span>
+        </div>
+
+        <div class="vote-summary">
+          <div class="vote-card yes">
+            <span>Sí</span>
+            <strong>5</strong>
+          </div>
+
+          <div class="vote-card no">
+            <span>No</span>
+            <strong>1</strong>
+          </div>
+
+          <div class="vote-card abst">
+            <span>Abstención</span>
+            <strong>0</strong>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>Votación por participante</h3>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Participante</th>
+                <th>Cargo</th>
+                <th>Voto</th>
+                <th>Sustento</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Dr. Juan Pérez</td>
+                <td>Decano</td>
+                <td><span class="vote si">Sí</span></td>
+                <td>Favorece la mejora académica.</td>
+              </tr>
+
+              <tr>
+                <td>María González</td>
+                <td>Secretaria</td>
+                <td><span class="vote si">Sí</span></td>
+                <td>El punto cuenta con respaldo documental.</td>
+              </tr>
+
+              <tr>
+                <td>Carlos Ruiz</td>
+                <td>Profesor</td>
+                <td><span class="vote no">No</span></td>
+                <td>Considero que requiere mayor revisión.</td>
+              </tr>
+
+              <tr>
+                <td>Ana Torres</td>
+                <td>Profesora</td>
+                <td><span class="vote si">Sí</span></td>
+                <td>Está alineado a los objetivos institucionales.</td>
+              </tr>
+
+              <tr>
+                <td>Luis Vargas</td>
+                <td>Alumno</td>
+                <td><span class="vote si">Sí</span></td>
+                <td>Beneficia la organización académica.</td>
+              </tr>
+
+              <tr>
+                <td>Sofía Morales</td>
+                <td>Alumna</td>
+                <td><span class="vote si">Sí</span></td>
+                <td>Considero favorable la propuesta.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="resolution-box">
+          <h3>Resultado final</h3>
+          <p>
+            El punto fue aprobado por mayoría simple con 5 votos a favor,
+            1 voto en contra y 0 abstenciones.
+          </p>
+        </div>
+
+        <div class="actions">
+          <a routerLink="/detalle-sesion" class="btn-cancel">Volver</a>
+
+          <a routerLink="/resoluciones" class="btn-main">
+            Ver resolución
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

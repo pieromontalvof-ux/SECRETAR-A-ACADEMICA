@@ -1,0 +1,101 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: #fff7ed;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.main {
+  flex: 1;
+}
+
+.content {
+  padding: 32px;
+}
+
+.page-header {
+  background: white;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 15px 35px rgba(234, 88, 12, 0.12);
+}
+
+.page-header h2 {
+  margin: 0;
+  font-size: 32px;
+  color: #1f2937;
+}
+
+.page-header p {
+  margin-top: 8px;
+  color: #6b7280;
+}
+
+.form-card {
+  margin-top: 24px;
+  background: white;
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 0 15px 35px rgba(234, 88, 12, 0.12);
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 700;
+  color: #374151;
+}
+
+input[type="text"],
+textarea,
+input[type="file"] {
+  width: 100%;
+  border: 1px solid #fed7aa;
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 15px;
+  outline: none;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  border-color: #f97316;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.actions {
+  margin-top: 32px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.btn-cancel {
+  text-decoration: none;
+  background: #e5e7eb;
+  color: #374151;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.btn-save {
+  border: none;
+  background: #f97316;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-save:hover {
+  background: #ea580c;
+}

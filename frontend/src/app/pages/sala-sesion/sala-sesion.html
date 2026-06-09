@@ -1,0 +1,113 @@
+<div class="session-container">
+  <header class="topbar">
+    <div>
+      <h2>Sesión Ordinaria N°16</h2>
+      <p>Vista de Secretaría Académica</p>
+    </div>
+
+    <div class="status">
+      <span class="live">● En vivo</span>
+      <span>00:35:18</span>
+    </div>
+  </header>
+
+  <main class="body">
+    <section class="video-area">
+      <div class="participant">
+        <div class="avatar">JP</div>
+        <span>Decano - Juan Pérez</span>
+      </div>
+
+      <div class="participant">
+        <div class="avatar">CR</div>
+        <span>Profesor - Carlos Ruiz</span>
+      </div>
+
+      <div class="participant">
+        <div class="avatar">AT</div>
+        <span>Profesora - Ana Torres</span>
+      </div>
+
+      <div class="participant">
+        <div class="avatar">LV</div>
+        <span>Alumno - Luis Vargas</span>
+      </div>
+
+      <div class="participant">
+        <div class="avatar">SM</div>
+        <span>Alumna - Sofía Morales</span>
+      </div>
+
+      <div class="participant">
+        <div class="avatar">PG</div>
+        <span>Profesor - Pedro Gómez</span>
+      </div>
+
+      <div class="participant active">
+        <video
+          #videoLocal
+          autoplay
+          muted
+          playsinline
+          [class.hidden-video]="!camaraActiva">
+        </video>
+
+        <div class="avatar local-avatar" *ngIf="!camaraActiva">
+          MG
+        </div>
+
+        <span>Secretaria - María González</span>
+      </div>
+    </section>
+
+    <aside class="info-panel">
+      <h3>Información de la sesión</h3>
+
+      <div class="info-box">
+        <label>Estado</label>
+        <p>Sesión en curso</p>
+      </div>
+
+      <div class="info-box">
+        <label>Participantes conectados</label>
+        <p>7 participantes</p>
+      </div>
+
+      <div class="info-box">
+        <label>Rol actual</label>
+        <p>Secretaria</p>
+      </div>
+
+      <div class="info-box">
+        <label>Cámara</label>
+        <p>{{ camaraActiva ? 'Activada' : 'Desactivada' }}</p>
+      </div>
+
+      <div class="info-box">
+        <label>Micrófono</label>
+        <p>{{ microActivo ? 'Activado' : 'Desactivado' }}</p>
+      </div>
+
+      <button class="btn-finish">
+        Finalizar registro
+      </button>
+    </aside>
+  </main>
+
+  <footer class="controls">
+    <button type="button" (click)="activarMicrofono()">
+      {{ microActivo ? '🎙️' : '🔇' }}
+    </button>
+
+    <button type="button" (click)="activarCamara()">
+      {{ camaraActiva ? '📷' : '🚫' }}
+    </button>
+
+    <button>💬</button>
+    <button>👥</button>
+
+    <a routerLink="/dashboard" class="danger">
+      Salir
+    </a>
+  </footer>
+</div>
