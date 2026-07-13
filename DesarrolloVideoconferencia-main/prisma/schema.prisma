@@ -1,0 +1,158 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlserver"
+}
+
+model Profile {
+  id           String    @id @default(uuid()) @db.UniqueIdentifier
+  email        String    @unique @db.NVarChar(255)
+  passwordHash String    @map("password_hash") @db.NVarChar(255)
+  displayName  String    @map("display_name") @db.NVarChar(255)
+  role         String    @db.NVarChar(50)
+  phone        String?   @db.NVarChar(50)
+  avatarUrl    String?   @map("avatar_url") @db.NVarChar(500)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.DateTime2
+  updatedAt    DateTime  @updatedAt @map("updated_at") @db.DateTime2
+
+  createdMeetings      Meeting[]            @relation("MeetingCreator")
+  meetingParticipations MeetingParticipant[]
+  resolutionsCreated   Resolution[]         @relation("ResolutionCreator")
+  votes                Vote[]
+  chatMessages         ChatMessage[]
+
+  @@map("profiles")
+}
+
+model Meeting {
+  id          String    @id @default(uuid()) @db.UniqueIdentifier
+  title       String    @db.NVarChar(255)
+  description String?   @db.NVarChar(Max)
+  roomCode    String    @unique @map("room_code") @db.NVarChar(64)
+  createdById String    @map("created_by") @db.UniqueIdentifier
+  status      String    @default("pending") @db.NVarChar(20)
+  scheduledAt DateTime? @map("scheduled_at") @db.DateTime2
+  startedAt   DateTime? @map("started_at") @db.DateTime2
+  endedAt     DateTime? @map("ended_at") @db.DateTime2
+  createdAt   DateTime  @default(now()) @map("created_at") @db.DateTime2
+
+  creator      Profile              @relation("MeetingCreator", fields: [createdById], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  participants MeetingParticipant[]
+  agendaItems  AgendaItem[]
+  resolutions  Resolution[]
+  chatMessages ChatMessage[]
+
+  @@index([createdById])
+  @@index([status])
+  @@index([roomCode])
+  @@map("meetings")
+}
+
+model MeetingParticipant {
+  id        String    @id @default(uuid()) @db.UniqueIdentifier
+  meetingId String    @map("meeting_id") @db.UniqueIdentifier
+  userId    String    @map("user_id") @db.UniqueIdentifier
+  joinedAt  DateTime  @default(now()) @map("joined_at") @db.DateTime2
+  leftAt    DateTime? @map("left_at") @db.DateTime2
+
+  meeting Meeting @relation(fields: [meetingId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  user    Profile @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([meetingId, userId])
+  @@index([meetingId])
+  @@index([userId])
+  @@map("meeting_participants")
+}
+
+model AgendaItem {
+  id          String   @id @default(uuid()) @db.UniqueIdentifier
+  meetingId   String   @map("meeting_id") @db.UniqueIdentifier
+  title       String   @db.NVarChar(255)
+  description String?  @db.NVarChar(Max)
+  orderIndex  Int      @map("order_index")
+  status      String   @default("pending") @db.NVarChar(20)
+  createdAt   DateTime @default(now()) @map("created_at") @db.DateTime2
+
+  meeting    Meeting      @relation(fields: [meetingId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  resolutions Resolution[]
+
+  @@index([meetingId])
+  @@map("agenda_items")
+}
+
+model Resolution {
+  id           String    @id @default(uuid()) @db.UniqueIdentifier
+  meetingId    String    @map("meeting_id") @db.UniqueIdentifier
+  agendaItemId String?   @map("agenda_item_id") @db.UniqueIdentifier
+  title        String    @db.NVarChar(255)
+  description  String?   @db.NVarChar(Max)
+  status       String    @default("pending") @db.NVarChar(20)
+  createdById  String    @map("created_by") @db.UniqueIdentifier
+  createdAt    DateTime  @default(now()) @map("created_at") @db.DateTime2
+  resolvedAt   DateTime? @map("resolved_at") @db.DateTime2
+
+  meeting    Meeting      @relation(fields: [meetingId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  agendaItem AgendaItem?   @relation(fields: [agendaItemId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  creator    Profile      @relation("ResolutionCreator", fields: [createdById], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  votes      Vote[]
+  result     VotingResult?
+
+  @@index([meetingId])
+  @@index([createdById])
+  @@map("resolutions")
+}
+
+model Vote {
+  id           String    @id @default(uuid()) @db.UniqueIdentifier
+  resolutionId String    @map("resolution_id") @db.UniqueIdentifier
+  userId       String    @map("user_id") @db.UniqueIdentifier
+  vote         String    @db.NVarChar(20)
+  justification String?  @db.NVarChar(Max)
+  isTiebreaker Boolean   @default(false) @map("is_tiebreaker")
+  createdAt    DateTime  @default(now()) @map("created_at") @db.DateTime2
+
+  resolution Resolution @relation(fields: [resolutionId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  user       Profile    @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([resolutionId, userId])
+  @@index([resolutionId])
+  @@index([userId])
+  @@map("votes")
+}
+
+model VotingResult {
+  id                  String   @id @default(uuid()) @db.UniqueIdentifier
+  resolutionId        String   @unique @map("resolution_id") @db.UniqueIdentifier
+  votesApproved       Int      @default(0) @map("votes_approved")
+  votesRejected       Int      @default(0) @map("votes_rejected")
+  votesAbstained      Int      @default(0) @map("votes_abstained")
+  finalDecision       String   @map("final_decision") @db.NVarChar(20)
+  isTieBreaker        Boolean  @default(false) @map("is_tie_breaker")
+  decanoJustification String?  @map("decano_justification") @db.NVarChar(Max)
+  createdAt           DateTime @default(now()) @map("created_at") @db.DateTime2
+
+  resolution Resolution @relation(fields: [resolutionId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([resolutionId])
+  @@map("voting_results")
+}
+
+model ChatMessage {
+  id        String   @id @default(uuid()) @db.UniqueIdentifier
+  roomId    String   @map("room_id") @db.NVarChar(64)
+  userId    String   @map("user_id") @db.UniqueIdentifier
+  userName  String   @map("user_name") @db.NVarChar(255)
+  message   String   @db.NVarChar(Max)
+  meetingId String?  @map("meeting_id") @db.UniqueIdentifier
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime2
+
+  user    Profile? @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  meeting Meeting? @relation(fields: [meetingId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([roomId, createdAt])
+  @@index([meetingId])
+  @@map("chat_messages")
+}
