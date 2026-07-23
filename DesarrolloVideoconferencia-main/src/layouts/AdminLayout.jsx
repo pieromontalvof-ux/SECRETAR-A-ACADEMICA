@@ -44,12 +44,16 @@ const ROLE_LABELS = {
   dean: 'Decano',
   docente: 'Docente',
   estudiante: 'Estudiante',
+  secretary: 'Secretario/a',
+  admin: 'Administrador',
 };
 
 const ROLE_COLORS = {
   dean: { bg: '#E65100', color: '#fff' },
   docente: { bg: '#F57C00', color: '#fff' },
   estudiante: { bg: '#FFB74D', color: '#212121' },
+  secretary: { bg: '#1565C0', color: '#fff' },
+  admin: { bg: '#4A148C', color: '#fff' },
 };
 
 export default function AdminLayout({ view, onViewChange, children }) {

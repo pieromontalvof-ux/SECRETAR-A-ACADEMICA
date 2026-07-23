@@ -158,7 +158,7 @@ export default function DashboardPage({ onNavigate }) {
           <Stack direction="row" alignItems="center" justifyContent="space-between">
             <Box>
               <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
-                Acciones Rapidas - Decano
+                Acciones Rapidas - {profile?.role === 'admin' ? 'Administrador' : profile?.role === 'secretary' ? 'Secretario/a' : 'Decano'}
               </Typography>
               <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                 Crea una nueva sesion o accede a la sala virtual

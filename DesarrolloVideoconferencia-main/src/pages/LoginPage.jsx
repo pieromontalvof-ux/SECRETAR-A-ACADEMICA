@@ -218,6 +218,8 @@ export default function LoginPage() {
                 <MenuItem value="estudiante">Estudiante</MenuItem>
                 <MenuItem value="docente">Docente</MenuItem>
                 <MenuItem value="dean">Decano</MenuItem>
+                <MenuItem value="secretary">Secretario/a</MenuItem>
+                <MenuItem value="admin">Administrador</MenuItem>
               </TextField>
             )}
 

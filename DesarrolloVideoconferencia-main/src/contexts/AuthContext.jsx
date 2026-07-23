@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { api, clearAuthToken, getAuthToken } from '../lib/api';
+import { supabase } from '../lib/supabase';
 
 const AuthContext = createContext(null);
 
@@ -9,52 +9,68 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   const fetchProfile = useCallback(async (userId) => {
-    if (!userId) return;
-    const { user } = await api.auth.me();
-    setProfile(user || null);
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('*')
+      .eq('id', userId)
+      .maybeSingle();
+
+    if (!error && data) {
+      setProfile(data);
+    }
   }, []);
 
   useEffect(() => {
     const getSession = async () => {
-      const token = getAuthToken();
-      if (!token) {
-        setLoading(false);
-        return;
-      }
-
-      try {
-        const { user } = await api.auth.me();
-        setSession({ user });
-        setProfile(user);
-      } catch {
-        clearAuthToken();
-        setSession(null);
-        setProfile(null);
+      const { data: { session } } = await supabase.auth.getSession();
+      setSession(session);
+      if (session?.user) {
+        await fetchProfile(session.user.id);
       }
       setLoading(false);
     };
 
     getSession();
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      async (event, session) => {
+        setSession(session);
+        if (session?.user && event !== 'INITIAL_SESSION') {
+          await fetchProfile(session.user.id);
+        } else if (!session) {
+          setProfile(null);
+        }
+        setLoading(false);
+      }
+    );
+
+    return () => subscription.unsubscribe();
   }, [fetchProfile]);
 
   const signIn = useCallback(async (email, password) => {
-    const data = await api.auth.login(email, password);
-    setSession({ user: data.user });
-    setProfile(data.user);
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) throw error;
     return data;
   }, []);
 
   const signUp = useCallback(async ({ email, password, displayName, role }) => {
-    return api.auth.register({
+    const { data, error } = await supabase.auth.signUp({
       email,
       password,
-      displayName,
-      role,
+      options: {
+        data: {
+          display_name: displayName,
+          role,
+        },
+      },
     });
+    if (error) throw error;
+    return data;
   }, []);
 
   const signOut = useCallback(async () => {
-    await api.auth.signOut();
+    const { error } = await supabase.auth.signOut();
+    if (error) throw error;
     setSession(null);
     setProfile(null);
   }, []);
@@ -62,7 +78,10 @@ export function AuthProvider({ children }) {
   const isDean = profile?.role === 'dean';
   const isDocente = profile?.role === 'docente';
   const isEstudiante = profile?.role === 'estudiante';
-  const canCreateMeetings = isDean;
+  const isAdmin = profile?.role === 'admin';
+  const isSecretary = profile?.role === 'secretary';
+  const canCreateMeetings = isDean || isSecretary || isAdmin;
+  const canManageUsers = isAdmin;
 
   const value = {
     session,
@@ -75,7 +94,10 @@ export function AuthProvider({ children }) {
     isDean,
     isDocente,
     isEstudiante,
+    isAdmin,
+    isSecretary,
     canCreateMeetings,
+    canManageUsers,
     refreshProfile: () => fetchProfile(session?.user?.id),
   };
 
